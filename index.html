@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>EJERCICIO DE MATEMÁTICAS</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1f1c2c, #928dab);
+    color: white;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    border-radius: 20px;
+    width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    animation: pop 0.9s ease;
+  }
+
+  @keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  h1 {
+    margin-bottom: 10px;
+  }
+
+  .question {
+    margin: 20px 0;
+    font-size: 16px;
+  }
+
+  input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  .score {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  .result {
+    margin-top: 15px;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🧠 EJERCICIO DE MATEMÁTICAS</h1>
+
+  <div class="question" id="question"></div>
+
+  <input id="answer" placeholder="Tu respuesta">
+
+  <br>
+
+  <button onclick="check()">Responder</button>
+
+  <div class="result" id="result"></div>
+  <div class="score" id="score">Puntos: 0</div>
+</div>
+
+<script>
+let score = 0;
+let correct = { desc: 150, pay: 600 };
+
+function newQuestion() {
+  document.getElementById("question").innerText =
+  "Una mochila cuesta 750 lempiras con 20% de descuento. ¿Cuánto se descuenta y cuánto se paga?";
+
+  document.getElementById("answer").value = "";
+  document.getElementById("result").innerText = "";
+}
+
+function check() {
+  let val = document.getElementById("answer").value.trim();
+  let result = document.getElementById("result");
+
+  if (val === "150 600" || val === "150,600" || val === "150 y 600") {
+    score += 10;
+    result.innerText = "Correcto 🎉 No te cansas de ser exitoso?";
+    result.style.color = "#00ff99";
+
+    document.getElementById("score").innerText = "Puntos: " + score;
+
+    confetti({
+      particleCount: 120,
+      spread: 70,
+      origin: { y: 0.6 }
+    });
+
+    setTimeout(newQuestion, 1200);
+
+  } else {
+    result.innerText = "Incorrecto ❌ BRUH, PONTE A ESTUDIAR MEJOR";
+    result.style.color = "#ff4d4d";
+  }
+}
+
+newQuestion();
+</script>
+
+</body>
+</html>
